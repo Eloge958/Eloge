@@ -1,0 +1,263 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez le profil d'Éloge Papay, étudiant en informatique et réseaux à l'ISC Lubumbashi.">
+    <meta name="author" content="Éloge Papay">
+    <title>Éloge Papay | Site personnel</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: #f1f5f9;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #111c32;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            color: #60a5fa;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 90px 20px;
+            background: linear-gradient(135deg, #111c32, #172554);
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: #60a5fa;
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        section {
+            padding: 65px 10%;
+        }
+
+        section h2 {
+            color: #60a5fa;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .card {
+            background: #172033;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #293750;
+        }
+
+        .card p {
+            margin-bottom: 12px;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+        }
+
+        .skills div {
+            background: #172033;
+            padding: 18px;
+            text-align: center;
+            border-radius: 10px;
+            border: 1px solid #293750;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #111c32;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            header {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 5px;
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>ÉLOGE PAPAY</h2>
+
+        <nav>
+            <a href="#accueil">Accueil</a>
+            <a href="#apropos">À propos</a>
+            <a href="#competences">Compétences</a>
+            <a href="#projets">Projets</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <div class="hero" id="accueil">
+        <h1>Bonjour, je suis <span>Éloge Papay</span></h1>
+
+        <p>
+            Étudiant en informatique | Passionné des technologies
+            et des réseaux informatiques.
+        </p>
+
+        <a href="#apropos" class="btn">
+            Découvrir mon profil
+        </a>
+    </div>
+
+    <section id="apropos">
+        <h2>À propos de moi</h2>
+
+        <div class="card">
+            <p>
+                Je suis Éloge Papay, étudiant en deuxième année
+                (BAC 2) en informatique, option réseaux,
+                à l'Institut Supérieur de Commerce (ISC) de Lubumbashi.
+            </p>
+
+            <p>
+                Passionné par l'informatique, je m'intéresse
+                particulièrement aux réseaux informatiques,
+                au développement web et aux nouvelles technologies.
+            </p>
+
+            <p>
+                Mon ambition est de développer mes connaissances,
+                acquérir de l'expérience et devenir un professionnel
+                compétent dans le domaine informatique.
+            </p>
+        </div>
+    </section>
+
+    <section id="competences">
+        <h2>Domaines d'apprentissage</h2>
+
+        <div class="skills">
+            <div>Réseaux informatiques</div>
+            <div>Développement web</div>
+            <div>HTML et CSS</div>
+            <div>Informatique</div>
+            <div>Technologies numériques</div>
+        </div>
+    </section>
+
+    <section id="projets">
+        <h2>Mes projets et expériences</h2>
+
+        <div class="card">
+            <h3>Formation académique</h3>
+            <p>
+                Études en informatique, option réseaux
+                à l'ISC Lubumbashi.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Stage professionnel</h3>
+            <p>
+                Découverte du monde professionnel et apprentissage
+                des techniques de câblage et de configuration réseau
+                dans le cadre de mon stage.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Développement web</h3>
+            <p>
+                Création de mon premier site personnel
+                avec HTML et CSS.
+            </p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Me retrouver</h2>
+
+        <div class="card">
+            <p>
+                Retrouvez mon profil et mes activités sur GitHub.
+            </p>
+
+            <a class="btn"
+               href="https://github.com/Eloge958"
+               target="_blank"
+               rel="noopener noreferrer">
+                Mon GitHub
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Éloge Papay - Tous droits réservés.</p>
+        <p>Apprendre • Créer • Innover</p>
+    </footer>
+
+</body>
+</html>
+```
