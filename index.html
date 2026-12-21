@@ -3,123 +3,158 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Découvrez le profil d'Éloge Papay, étudiant en informatique et réseaux à l'ISC Lubumbashi.">
+    <meta name="description" content="Portfolio personnel d'Éloge Papay, étudiant en informatique des réseaux à l'ISC Lubumbashi.">
     <meta name="author" content="Éloge Papay">
     <meta name="theme-color" content="#0b1120">
-    <meta property="og:title" content="Éloge Papay | Site personnel">
-    <meta property="og:description" content="Étudiant en informatique et passionné des réseaux informatiques et du développement web.">
+    <meta property="og:title" content="Éloge Papay | Portfolio personnel">
+    <meta property="og:description" content="Étudiant en informatique des réseaux à l'ISC Lubumbashi.">
     <meta property="og:type" content="website">
-    <title>Éloge Papay | Site personnel</title>
+    <meta property="og:image" content="photo-eloge-1.jpg">
+    <meta property="og:locale" content="fr_CD">
+    <title>Éloge Papay | Portfolio personnel</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232563eb'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial' font-size='38' font-weight='700' fill='white'%3EEP%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
 
     <header class="site-header">
-        <p class="brand">Éloge Papay</p>
-
-        <nav aria-label="Navigation principale">
-            <ul>
-                <li><a href="#accueil">Accueil</a></li>
-                <li><a href="#apropos">À propos</a></li>
-                <li><a href="#competences">Compétences</a></li>
-                <li><a href="#projets">Projets</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+        <nav class="navbar" aria-label="Navigation principale">
+            <a class="logo" href="#accueil" aria-label="Retour à l'accueil">Éloge Papay</a>
+            <div class="nav-links">
+                <a href="#accueil">Accueil</a>
+                <a href="#apropos">À propos</a>
+                <a href="#competences">Compétences</a>
+                <a href="#projets">Projets</a>
+                <a href="#contact">Contact</a>
+            </div>
         </nav>
     </header>
 
     <main id="contenu">
-        <section class="hero" id="accueil" aria-labelledby="titre-accueil">
-            <p class="eyebrow">Étudiant · Informatique · Réseaux</p>
-            <h1 id="titre-accueil">Bonjour, je suis <span>Éloge Papay</span></h1>
-            <p class="hero-description">
-                Passionné par les technologies, les réseaux informatiques
-                et le développement web.
-            </p>
-            <a href="#apropos" class="btn">Découvrir mon profil</a>
+        <section id="accueil" class="hero" aria-labelledby="titre-accueil">
+            <div class="hero-content">
+                <p class="eyebrow">Étudiant · Informatique · Réseaux</p>
+                <h1 id="titre-accueil">Bonjour, je suis <span>Éloge Papay</span></h1>
+                <p class="intro">
+                    Passionné par les technologies, les réseaux informatiques
+                    et le développement web.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn" href="#apropos">Découvrir mon profil</a>
+                    <a class="btn btn-secondary" href="mailto:elogepapay@gmail.com">Me contacter</a>
+                </div>
+            </div>
+            <div class="photo-container">
+                <img src="photo-eloge-1.jpg"
+                     alt="Portrait d'Éloge Papay"
+                     class="profile-photo"
+                     width="280"
+                     height="280">
+            </div>
         </section>
 
-        <section id="apropos" aria-labelledby="titre-apropos">
+        <section id="apropos" class="section" aria-labelledby="titre-apropos">
             <h2 id="titre-apropos">À propos de moi</h2>
             <div class="card about-card">
                 <p>
-                    Je suis étudiant en deuxième année (BAC 2) en informatique,
-                    option réseaux, à l'Institut Supérieur de Commerce (ISC) de Lubumbashi.
+                    Je suis Éloge Papay, étudiant en informatique des réseaux
+                    à l'Institut supérieur de commerce (ISC) de Lubumbashi,
+                    en République démocratique du Congo.
                 </p>
                 <p>
-                    Passionné par l'informatique, je m'intéresse particulièrement
-                    aux réseaux informatiques, au développement web et aux nouvelles technologies.
-                </p>
-                <p>
-                    Mon ambition est de développer mes connaissances, acquérir de l'expérience
-                    et devenir un professionnel compétent dans le domaine informatique.
+                    Je m'intéresse à l'administration des réseaux,
+                    aux technologies numériques et à la création de sites web.
+                    Mon objectif est de développer mes compétences techniques
+                    et de réaliser des projets utiles.
                 </p>
             </div>
         </section>
 
-        <section id="competences" aria-labelledby="titre-competences">
-            <h2 id="titre-competences">Domaines d'apprentissage</h2>
-            <ul class="skills">
-                <li>Réseaux informatiques</li>
-                <li>Développement web</li>
-                <li>HTML et CSS</li>
-                <li>Informatique</li>
-                <li>Technologies numériques</li>
-            </ul>
-        </section>
-
-        <section id="projets" aria-labelledby="titre-projets">
-            <h2 id="titre-projets">Mes projets et expériences</h2>
-            <div class="project-grid">
+        <section id="competences" class="section" aria-labelledby="titre-competences">
+            <h2 id="titre-competences">Mes compétences</h2>
+            <div class="cards">
                 <article class="card">
-                    <h3>Formation académique</h3>
-                    <p>
-                        Études en informatique, option réseaux
-                        à l'ISC Lubumbashi.
-                    </p>
+                    <h3>Réseaux informatiques</h3>
+                    <p>Notions de réseaux LAN, WAN, Ethernet et câblage RJ45.</p>
                 </article>
-
-                <article class="card">
-                    <h3>Stage professionnel</h3>
-                    <p>
-                        Découverte du monde professionnel et apprentissage
-                        des techniques de câblage et de configuration réseau
-                        dans le cadre de mon stage.
-                    </p>
-                </article>
-
                 <article class="card">
                     <h3>Développement web</h3>
+                    <p>Apprentissage de HTML, CSS et JavaScript.</p>
+                </article>
+                <article class="card">
+                    <h3>Bureautique</h3>
+                    <p>Utilisation des outils de travail et de présentation.</p>
+                </article>
+                <article class="card">
+                    <h3>Informatique</h3>
+                    <p>Apprentissage continu des systèmes et des technologies numériques.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="projets" class="section" aria-labelledby="titre-projets">
+            <h2 id="titre-projets">Mes projets</h2>
+            <div class="cards">
+                <article class="card">
+                    <h3>Portfolio personnel</h3>
                     <p>
-                        Création de mon premier site personnel
-                        avec HTML et CSS.
+                        Création et publication de mon premier site personnel
+                        avec HTML, CSS et GitHub Pages.
+                    </p>
+                </article>
+                <article class="card">
+                    <h3>Conception de réseaux</h3>
+                    <p>
+                        Études et exercices de conception de réseaux informatiques
+                        dans le cadre de ma formation.
                     </p>
                 </article>
             </div>
         </section>
 
-        <section id="contact" aria-labelledby="titre-contact">
-            <h2 id="titre-contact">Me retrouver</h2>
-            <div class="card contact-card">
-                <p>Retrouvez mon profil et mes activités sur GitHub.</p>
+        <section id="contact" class="section" aria-labelledby="titre-contact">
+            <h2 id="titre-contact">Me contacter</h2>
+            <p class="contact-intro">Retrouvez-moi sur mes réseaux et contactez-moi directement.</p>
+            <div class="contact-links">
+                <a class="btn" href="mailto:elogepapay@gmail.com">
+                    Envoyer un e-mail
+                </a>
+                <a class="btn whatsapp"
+                   href="https://wa.me/243988786622"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    WhatsApp
+                </a>
+                <a class="btn"
+                   href="https://x.com/PapayEloge"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    X (Twitter)
+                </a>
+                <a class="btn"
+                   href="https://www.facebook.com/profile.php?id=100086904922366"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Facebook
+                </a>
                 <a class="btn"
                    href="https://github.com/Eloge958"
                    target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Voir le profil GitHub d'Éloge Papay">
-                    Mon GitHub
-                    <span aria-hidden="true">↗</span>
+                   rel="noopener noreferrer">
+                    GitHub
                 </a>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>© <span id="annee">2026</span> Éloge Papay · Tous droits réservés.</p>
-        <p>Apprendre · Créer · Innover</p>
+        <p>© <span id="annee">2026</span> Éloge Papay — Portfolio personnel</p>
+        <a href="#accueil">Retour en haut ↑</a>
     </footer>
+
+    <script>
+        document.getElementById('annee').textContent = new Date().getFullYear();
+    </script>
 </body>
 </html>
