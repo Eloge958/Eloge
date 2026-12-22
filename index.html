@@ -63,11 +63,11 @@
     <main id="contenu">
         <section id="accueil" class="hero" aria-labelledby="titre-accueil">
             <div class="hero-content">
-                <p class="eyebrow">Étudiant · Informatique · Réseaux</p>
+                <p class="eyebrow">Portfolio · ISC Lubumbashi · RDC</p>
                 <h1 id="titre-accueil">Bonjour, je suis <span>Éloge Papay</span></h1>
                 <p class="intro">
-                    Passionné par les technologies, les réseaux informatiques
-                    et le développement web.
+                    Étudiant en informatique des réseaux, passionné par les
+                    technologies, l'administration réseau et le développement web.
                 </p>
                 <div class="hero-actions">
                     <a class="btn" href="#apropos">Découvrir mon profil</a>
@@ -104,23 +104,39 @@
 
         <section id="competences" class="section" aria-labelledby="titre-competences">
             <h2 id="titre-competences">Mes compétences</h2>
-            <div class="cards">
-                <article class="card">
-                    <h3>Réseaux informatiques</h3>
-                    <p>Notions de réseaux LAN, WAN, Ethernet et câblage RJ45.</p>
-                </article>
-                <article class="card">
-                    <h3>Développement web</h3>
-                    <p>Apprentissage de HTML, CSS et JavaScript.</p>
-                </article>
-                <article class="card">
-                    <h3>Bureautique</h3>
-                    <p>Utilisation des outils de travail et de présentation.</p>
-                </article>
-                <article class="card">
-                    <h3>Informatique</h3>
-                    <p>Apprentissage continu des systèmes et des technologies numériques.</p>
-                </article>
+            <div class="carousel" data-carousel>
+                <div class="carousel-viewport" data-carousel-viewport role="region" aria-roledescription="carrousel" aria-label="Compétences, défilement horizontal" tabindex="0">
+                    <div class="carousel-track">
+                        <article class="card">
+                            <span class="card-index">01</span>
+                            <h3>Réseaux informatiques</h3>
+                            <p>Notions de réseaux LAN, WAN, Ethernet et câblage RJ45.</p>
+                        </article>
+                        <article class="card">
+                            <span class="card-index">02</span>
+                            <h3>Développement web</h3>
+                            <p>Apprentissage de HTML, CSS et JavaScript.</p>
+                        </article>
+                        <article class="card">
+                            <span class="card-index">03</span>
+                            <h3>Bureautique</h3>
+                            <p>Utilisation des outils de travail et de présentation.</p>
+                        </article>
+                        <article class="card">
+                            <span class="card-index">04</span>
+                            <h3>Informatique</h3>
+                            <p>Apprentissage continu des systèmes et des technologies numériques.</p>
+                        </article>
+                    </div>
+                </div>
+                <div class="carousel-controls" data-carousel-controls hidden>
+                    <p class="carousel-hint">Quelques domaines que j’explore</p>
+                    <div class="carousel-buttons">
+                        <button class="carousel-button" type="button" data-carousel-previous aria-label="Compétence précédente">←</button>
+                        <button class="carousel-button carousel-toggle" type="button" data-carousel-toggle aria-pressed="false">Pause</button>
+                        <button class="carousel-button" type="button" data-carousel-next aria-label="Compétence suivante">→</button>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -186,6 +202,69 @@
 
     <script>
         document.getElementById('annee').textContent = new Date().getFullYear();
+
+        const carousel = document.querySelector('[data-carousel]');
+        if (carousel) {
+            const viewport = carousel.querySelector('[data-carousel-viewport]');
+            const track = carousel.querySelector('.carousel-track');
+            const controls = carousel.querySelector('[data-carousel-controls]');
+            const toggle = carousel.querySelector('[data-carousel-toggle]');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let paused = reducedMotion.matches;
+            let timer;
+
+            controls.hidden = false;
+
+            const updateToggle = () => {
+                toggle.textContent = paused ? 'Reprendre' : 'Pause';
+                toggle.setAttribute('aria-label', paused ? 'Reprendre le défilement automatique' : 'Mettre en pause le défilement automatique');
+                toggle.setAttribute('aria-pressed', String(paused));
+            };
+
+            const stepSize = () => {
+                const card = track.querySelector('.card');
+                const gap = Number.parseFloat(getComputedStyle(track).gap) || 0;
+                return card.getBoundingClientRect().width + gap;
+            };
+
+            const move = (direction) => {
+                const lastPosition = viewport.scrollWidth - viewport.clientWidth;
+                const nextPosition = viewport.scrollLeft + direction * stepSize();
+                const destination = direction > 0
+                    ? (viewport.scrollLeft >= lastPosition - 2 ? 0 : Math.min(nextPosition, lastPosition))
+                    : (viewport.scrollLeft <= 2 ? lastPosition : Math.max(nextPosition, 0));
+                viewport.scrollTo({ left: destination, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+            };
+
+            const stopTimer = () => window.clearInterval(timer);
+            const startTimer = () => {
+                stopTimer();
+                if (!paused && !document.hidden) {
+                    timer = window.setInterval(() => {
+                        if (!carousel.matches(':hover') && !carousel.contains(document.activeElement)) {
+                            move(1);
+                        }
+                    }, 4500);
+                }
+            };
+
+            carousel.querySelector('[data-carousel-previous]').addEventListener('click', () => move(-1));
+            carousel.querySelector('[data-carousel-next]').addEventListener('click', () => move(1));
+            toggle.addEventListener('click', () => {
+                paused = !paused;
+                updateToggle();
+                startTimer();
+            });
+            document.addEventListener('visibilitychange', startTimer);
+            reducedMotion.addEventListener('change', (event) => {
+                if (event.matches) paused = true;
+                updateToggle();
+                startTimer();
+            });
+
+            updateToggle();
+            startTimer();
+        }
     </script>
 </body>
 </html>
