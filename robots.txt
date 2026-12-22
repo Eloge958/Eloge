@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eloge958.github.io/Eloge/sitemap.xml
